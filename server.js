@@ -228,8 +228,7 @@ app.get(
 );
 
 
-const server = app.listen(PORT, "127.0.0.1");
-
+const server = app.listen(PORT, "0.0.0.0");
 server.on("listening", () => {
     console.log(`Server running on port ${PORT}`);
 });
