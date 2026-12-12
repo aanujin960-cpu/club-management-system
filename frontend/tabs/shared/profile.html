@@ -1,0 +1,144 @@
+
+<div id="tab-profile" class="tab-content hidden">
+
+    <h2 class="text-2xl font-bold mb-6">
+        Миний профайл
+    </h2>
+
+    <div class="glass-card p-6 rounded-2xl mb-6">
+
+        <div class="flex items-center gap-5">
+
+            <div class="w-20 h-20 rounded-full bg-blue-600 flex items-center justify-center">
+                <i class="fa-solid fa-user text-3xl text-white"></i>
+            </div>
+
+            <div>
+                <h3 id="profileDisplayName"
+                    class="text-xl font-bold">
+                    —
+                </h3>
+
+                <p id="profileClub"
+                    class="text-slate-400">—</p>
+
+                <p id="profileRole"
+                    class="text-blue-400">—</p>
+
+                <p class="text-xs text-slate-400 mt-2">
+                    Элссэн огноо:
+                    <span id="profileJoined">—</span>
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Хувийн мэдээлэл -->
+        <div class="glass-card p-6 rounded-2xl">
+
+            <h3 class="font-bold text-lg mb-5">
+                Хувийн мэдээлэл
+            </h3>
+
+            <form onsubmit="saveProfile(event)"
+                class="space-y-4">
+
+                <div>
+                    <label class="text-sm text-slate-400">
+                        Нэр
+                    </label>
+
+                    <input
+                        id="profileName"
+                        type="text"
+                        required
+                        class="w-full p-3 mt-1 rounded-xl bg-slate-900 border border-slate-700">
+                </div>
+
+                <div>
+                    <label class="text-sm text-slate-400">
+                        Имэйл
+                    </label>
+
+                    <input
+                        id="profileEmail"
+                        type="email"
+                        required
+                        class="w-full p-3 mt-1 rounded-xl bg-slate-900 border border-slate-700">
+                </div>
+
+                <button type="submit"
+                    class="bg-blue-600 text-white px-5 py-3 rounded-xl">
+                    Хадгалах
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Нууц үг солих -->
+        <div class="glass-card p-6 rounded-2xl">
+
+            <h3 class="font-bold text-lg mb-5">
+                Нууц үг солих
+            </h3>
+
+            <form onsubmit="changePassword(event)"
+                class="space-y-4">
+
+                <div>
+                    <label class="text-sm text-slate-400">
+                        Одоогийн нууц үг
+                    </label>
+
+                    <input
+                        id="currentPassword"
+                        type="password"
+                        autocomplete="current-password"
+                        required
+                        class="w-full p-3 mt-1 rounded-xl bg-slate-900 border border-slate-700">
+                </div>
+
+                <div>
+                    <label class="text-sm text-slate-400">
+                        Шинэ нууц үг
+                    </label>
+
+                    <input
+                        id="newPassword"
+                        type="password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                        class="w-full p-3 mt-1 rounded-xl bg-slate-900 border border-slate-700">
+                </div>
+
+                <div>
+                    <label class="text-sm text-slate-400">
+                        Шинэ нууц үг давтах
+                    </label>
+
+                    <input
+                        id="confirmNewPassword"
+                        type="password"
+                        autocomplete="new-password"
+                        required
+                        class="w-full p-3 mt-1 rounded-xl bg-slate-900 border border-slate-700">
+                </div>
+
+                <button type="submit"
+                    class="bg-blue-600 text-white px-5 py-3 rounded-xl">
+                    Нууц үг солих
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

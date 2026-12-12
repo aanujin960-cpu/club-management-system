@@ -1,0 +1,74 @@
+<section id="tab-attendance" class="tab-content hidden space-y-6">
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-2">
+        <h2 class="text-xl font-bold text-white">Гишүүдийн Ирц Бүртгэл</h2>
+        <span class="bg-slate-500/10 text-slate-400 border border-slate-500/30 text-[10px] px-2 py-0.5 rounded font-bold">ЗӨВХӨН ХАРАХ</span>
+      </div>
+      <p class="text-slate-400 text-xs mt-1">Клубийн цугларалт болон арга хэмжээний ирцийн мэдээлэл</p>
+    </div>
+    <div class="flex items-center gap-2">
+      <select class="bg-slate-900 border border-slate-800 text-xs text-slate-300 rounded-xl px-3 py-2 outline-none focus:border-blue-500">
+        <option>Бүх клуб</option>
+        <option>Кодлох клуб</option>
+        <option>Мэтгэлцээний клуб</option>
+        <option>Спорт клуб</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="glass-card rounded-2xl overflow-hidden border border-slate-800">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs">
+        <thead class="bg-slate-900/90 text-slate-400 uppercase font-semibold border-b border-slate-800">
+          <tr>
+            <th class="p-4">Гишүүний нэр</th>
+            <th class="p-4">Сонгосон Клуб</th>
+            <th class="p-4">Сүүлийн цугларалт</th>
+            <th class="p-4">Нийт ирцийн %</th>
+            <th class="p-4 text-center">Ирцийн төлөв</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/60" id="attendanceTableBody">
+          <!-- JS Populated Row Example -->
+          <tr class="hover:bg-slate-800/30 transition">
+            <td class="p-4 font-semibold text-white flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold">ББ</div>
+              Баатарсүрэн Болд
+            </td>
+            <td class="p-4 text-slate-300">Кодлох клуб</td>
+            <td class="p-4 text-slate-400">2026-10-12 (16:00)</td>
+            <td class="p-4 font-semibold text-emerald-400">96%</td>
+            <td class="p-4 text-center">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Ирсэн</span>
+            </td>
+          </tr>
+          <tr class="hover:bg-slate-800/30 transition">
+            <td class="p-4 font-semibold text-white flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold">ЭМ</div>
+              Энхжин Мөнх-Эрдэнэ
+            </td>
+            <td class="p-4 text-slate-300">Мэтгэлцээний клуб</td>
+            <td class="p-4 text-slate-400">2026-10-12 (16:00)</td>
+            <td class="p-4 font-semibold text-amber-400">82%</td>
+            <td class="p-4 text-center">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20">Тасалсан</span>
+            </td>
+          </tr>
+          <tr class="hover:bg-slate-800/30 transition">
+            <td class="p-4 font-semibold text-white flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold">СО</div>
+              Сүхбат Одбаяр
+            </td>
+            <td class="p-4 text-slate-300">Спорт клуб</td>
+            <td class="p-4 text-slate-400">2026-10-11 (18:00)</td>
+            <td class="p-4 font-semibold text-emerald-400">90%</td>
+            <td class="p-4 text-center">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Ирсэн</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

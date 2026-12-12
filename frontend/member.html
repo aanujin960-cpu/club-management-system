@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Клубийн Нэгдсэн Систем</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-[#0b0f17] text-slate-100 min-h-screen flex overflow-hidden"
+  data-role="member"
+  data-tabs="home,attendance,calendar,announcements,clubs,profile">
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="w-64 lg:w-72 glass-nav flex flex-col justify-between h-screen z-30 shrink-0 transition-all duration-300">
+    <div class="overflow-y-auto min-h-0 flex-1">
+      <!-- Brand Logo Header in Sidebar -->
+      <div class="p-6 flex items-center justify-between border-b border-slate-800/60">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-blue-500/20">
+            <i class="fa-solid fa-users-gear text-lg"></i>
+          </div>
+          <div>
+            <h1 class="font-bold text-base tracking-wide text-white">CLUB HUB</h1>
+            <p class="text-xs text-slate-400">Нэгдсэн систем</p>
+          </div>
+        </div>
+        <button id="themeToggle" type="button" onclick="toggleTheme()"
+          class="w-9 h-9 shrink-0 rounded-lg bg-slate-800 text-white text-sm hover:bg-slate-700 transition flex items-center justify-center"
+          aria-label="Өнгөний горим солих" title="Өнгөний горим солих">☀️</button>
+      </div>
+
+
+<a href="clubs.html"
+    class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800 transition">
+
+    <i class="fa-solid fa-repeat"></i>
+    <span>Клуб солих</span>
+
+</a>
+
+<button
+    onclick="Auth.logout()"
+    class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-rose-400 hover:bg-slate-800 transition">
+
+    <i class="fa-solid fa-right-from-bracket"></i>
+    <span>Гарах</span>
+
+</button>
+
+
+      <!-- Fixed role label; separate page per role -->
+      <div class="px-4 py-4">
+        <div id="fixedRoleBadge" class="bg-slate-900/80 p-3 rounded-xl border border-slate-800 text-xs font-semibold">
+          <span class="text-blue-400"><i class="fa-solid fa-user mr-2"></i>Гишүүнийн эрх</span>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="px-3 space-y-1 mt-2">
+        <a href="#" onclick="showTab('home')" id="nav-home" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm text-blue-400 bg-blue-500/10 border border-blue-500/20 transition">
+          <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+          <span>Нүүр</span>
+        </a>
+        <a href="#" onclick="showTab('attendance')" id="nav-attendance" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition">
+          <i class="fa-solid fa-user-check w-5 text-center"></i>
+          <span>Ирц</span>
+        </a>
+        <a href="#" onclick="showTab('calendar')" id="nav-calendar" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition">
+          <i class="fa-solid fa-calendar-days w-5 text-center"></i>
+          <span>Хуанли / Хуваарь</span>
+        </a>
+        <a href="#" onclick="showTab('announcements')" id="nav-announcements" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition">
+          <i class="fa-solid fa-bullhorn w-5 text-center"></i>
+          <span>Зар мэдээлэл</span>
+          <span class="ml-auto bg-blue-500/20 text-blue-400 text-xs px-2 py-0.5 rounded-full font-bold">3</span>
+        </a>
+        <a href="#" onclick="showTab('clubs')" id="nav-clubs" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition">
+          <i class="fa-solid fa-layer-group w-5 text-center"></i>
+          <span>Клубүүд</span>
+          <span class="ml-auto bg-slate-800 text-slate-400 text-xs px-2 py-0.5 rounded-full font-semibold">7</span>
+        </a>
+
+        <a href="#" onclick="showTab('profile')" id="nav-profile" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition">
+          <i class="fa-solid fa-user w-5 text-center"></i>
+          <span>Профайл</span>
+        </a>
+      </nav>
+
+    <!-- Bottom User Profile Card -->
+    <div class="p-4 border-t border-slate-800/80 shrink-0">
+      <div class="flex items-center space-x-3 p-2 bg-slate-900/60 rounded-xl border border-slate-800">
+        <div class="overflow-hidden">
+          <h4 class="text-xs font-semibold text-white truncate" id="userNameDisplay"></h4>
+          <p class="text-[11px] text-slate-400 truncate" id="userRoleDisplay">Гишүүн</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT AREA: табуудыг core.js ачаална (tabs/ хавтас) -->
+  <main id="tabContainer" class="flex-1 h-screen overflow-y-auto p-6 lg:p-8 space-y-6"></main>
+
+  <!-- Modal-уудыг core.js ачаална (modals/ хавтас) -->
+  <div id="modalContainer"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/tabs/dashboard.js"></script>
+  <script src="js/tabs/attendance.js"></script>
+  <script src="js/tabs/profile.js"></script>
+  <script src="js/tabs/calendar.js"></script>
+  <script src="js/tabs/announcements.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Club System | Clubs</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-slate-950 text-white min-h-screen">
+
+    <main class="max-w-6xl mx-auto p-6">
+
+        <header class="flex justify-between items-center mb-10">
+
+            <div>
+                <h1 class="text-3xl font-bold">
+                    Club System
+                </h1>
+
+                <p id="welcomeName" class="text-slate-400 mt-2"></p>
+            </div>
+
+            <button onclick="Auth.logout()"
+                class="bg-slate-800 px-4 py-2 rounded-xl text-rose-400">
+                Гарах
+            </button>
+
+        </header>
+
+        <section class="mb-10">
+
+            <h2 class="text-xl font-bold mb-4">
+                Миний клубууд
+            </h2>
+
+            <div id="myClubs"
+                class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            </div>
+
+        </section>
+
+        <section>
+
+            <h2 class="text-xl font-bold mb-4">
+                Бусад клубууд
+            </h2>
+
+            <div id="availableClubs"
+                class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            </div>
+
+        </section>
+
+        <p id="clubError" class="text-rose-400 mt-5"></p>
+
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/clubs.js"></script>
+
+</body>
+</html>

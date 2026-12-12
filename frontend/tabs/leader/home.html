@@ -1,0 +1,328 @@
+
+<div id="tab-home" class="tab-content space-y-6">
+
+    <!-- Welcome -->
+    <div class="glass-card p-6 rounded-2xl border border-slate-800">
+
+        <p class="text-xs text-blue-400 font-semibold uppercase tracking-widest mb-2">
+            Club Management System
+        </p>
+
+        <h1 class="text-2xl md:text-3xl font-bold">
+            Сайн байна уу,
+            <span id="dashUserName">—</span>!
+        </h1>
+
+        <p class="text-slate-400 text-sm mt-2">
+            <span id="dashClubName">—</span>
+            • Ахлагчийн удирдлагын хэсэг
+        </p>
+
+    </div>
+
+    <p id="dashboardError"
+        class="text-rose-400 text-sm"></p>
+
+    <!-- Statistics -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+
+        <!-- Members -->
+        <div onclick="showTab('members')"
+            class="glass-card p-5 rounded-2xl border border-slate-800 cursor-pointer hover:border-blue-500 transition">
+
+            <div class="flex justify-between items-center">
+
+                <div class="bg-blue-500/10 text-blue-400 p-3 rounded-xl">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <i class="fa-solid fa-arrow-up-right-from-square text-slate-500 text-xs"></i>
+
+            </div>
+
+            <p class="text-slate-400 text-sm mt-4">
+                Нийт гишүүд
+            </p>
+
+            <h2 id="dashMemberCount"
+                class="text-3xl font-bold text-blue-400 mt-1">
+                —
+            </h2>
+
+        </div>
+
+        <!-- Events -->
+        <div onclick="showTab('calendar')"
+            class="glass-card p-5 rounded-2xl border border-slate-800 cursor-pointer hover:border-purple-500 transition">
+
+            <div class="bg-purple-500/10 text-purple-400 p-3 rounded-xl w-fit">
+                <i class="fa-solid fa-calendar-days"></i>
+            </div>
+
+            <p class="text-slate-400 text-sm mt-4">
+                Удахгүй болох арга хэмжээ
+            </p>
+
+            <h2 id="dashEventCount"
+                class="text-3xl font-bold text-purple-400 mt-1">
+                —
+            </h2>
+
+        </div>
+
+        <!-- Announcements -->
+        <div onclick="showTab('announcements')"
+            class="glass-card p-5 rounded-2xl border border-slate-800 cursor-pointer hover:border-amber-500 transition">
+
+            <div class="bg-amber-500/10 text-amber-400 p-3 rounded-xl w-fit">
+                <i class="fa-solid fa-bullhorn"></i>
+            </div>
+
+            <p class="text-slate-400 text-sm mt-4">
+                Нийт зарлал
+            </p>
+
+            <h2 id="dashAnnouncementCount"
+                class="text-3xl font-bold text-amber-400 mt-1">
+                —
+            </h2>
+
+        </div>
+
+        <!-- Budget -->
+        <div onclick="showTab('budget')"
+            class="glass-card p-5 rounded-2xl border border-slate-800 cursor-pointer hover:border-emerald-500 transition">
+
+            <div class="bg-emerald-500/10 text-emerald-400 p-3 rounded-xl w-fit">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+
+            <p class="text-slate-400 text-sm mt-4">
+                Төсвийн үлдэгдэл
+            </p>
+
+            <h2 id="dashBudget"
+                class="text-3xl font-bold text-emerald-400 mt-1">
+                —
+            </h2>
+
+        </div>
+
+        <!-- Attendance -->
+        <div onclick="showTab('attendance')"
+            class="glass-card p-5 rounded-2xl border border-slate-800 cursor-pointer hover:border-cyan-500 transition">
+
+            <div class="bg-cyan-500/10 text-cyan-400 p-3 rounded-xl w-fit">
+                <i class="fa-solid fa-clipboard-check"></i>
+            </div>
+
+            <p class="text-slate-400 text-sm mt-4">
+                Миний ирц
+            </p>
+
+            <h2 id="dashAttendance"
+                class="text-3xl font-bold text-cyan-400 mt-1">
+                —
+            </h2>
+
+            <div class="w-full h-2 bg-slate-800 rounded-full mt-3 overflow-hidden">
+
+                <div id="dashAttendanceBar"
+                    class="h-full bg-cyan-500 rounded-full transition-all"
+                    style="width: 0%">
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Applications -->
+        <div onclick="showTab('applications')"
+            class="glass-card p-5 rounded-2xl border border-slate-800 cursor-pointer hover:border-orange-500 transition">
+
+            <div class="bg-orange-500/10 text-orange-400 p-3 rounded-xl w-fit">
+                <i class="fa-solid fa-user-plus"></i>
+            </div>
+
+            <p class="text-slate-400 text-sm mt-4">
+                Хүлээгдэж буй хүсэлт
+            </p>
+
+            <h2 id="dashApplicationCount"
+                class="text-3xl font-bold text-orange-400 mt-1">
+                —
+            </h2>
+
+        </div>
+
+    </div>
+
+    <!-- Budget summary -->
+    <div class="glass-card p-6 rounded-2xl border border-slate-800">
+
+        <div class="flex justify-between items-center mb-5">
+
+            <h3 class="text-lg font-bold">
+                Санхүүгийн хураангуй
+            </h3>
+
+            <button onclick="showTab('budget')"
+                class="text-blue-400 text-xs">
+                Дэлгэрэнгүй →
+            </button>
+
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-5">
+
+            <div class="bg-emerald-500/5 border border-emerald-500/20 rounded-xl p-4">
+
+                <p class="text-slate-400 text-xs">
+                    Нийт орлого
+                </p>
+
+                <h3 id="dashIncome"
+                    class="text-xl font-bold text-emerald-400 mt-2">
+                    —
+                </h3>
+
+            </div>
+
+            <div class="bg-rose-500/5 border border-rose-500/20 rounded-xl p-4">
+
+                <p class="text-slate-400 text-xs">
+                    Нийт зарлага
+                </p>
+
+                <h3 id="dashExpense"
+                    class="text-xl font-bold text-rose-400 mt-2">
+                    —
+                </h3>
+
+            </div>
+
+        </div>
+
+        <div class="flex justify-between text-sm mb-2">
+
+            <span class="text-slate-400">
+                Төсвийн ашиглалт
+            </span>
+
+            <span id="dashBudgetPercent"
+                class="text-blue-400 font-bold">
+                —
+            </span>
+
+        </div>
+
+        <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+
+            <div id="dashBudgetBar"
+                class="h-full bg-blue-500 rounded-full transition-all"
+                style="width: 0%">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Events and Announcements -->
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+
+        <!-- Upcoming events -->
+        <div class="glass-card p-6 rounded-2xl border border-slate-800">
+
+            <div class="flex justify-between items-center mb-5">
+
+                <h3 class="font-bold text-lg">
+                    <i class="fa-solid fa-calendar text-purple-400 mr-2"></i>
+                    Удахгүй болох арга хэмжээ
+                </h3>
+
+                <button onclick="showTab('calendar')"
+                    class="text-blue-400 text-xs">
+                    Бүгдийг харах →
+                </button>
+
+            </div>
+
+            <div id="dashEventsList"
+                class="space-y-3 text-sm text-slate-400">
+                Ачаалж байна...
+            </div>
+
+        </div>
+
+        <!-- Recent announcements -->
+        <div class="glass-card p-6 rounded-2xl border border-slate-800">
+
+            <div class="flex justify-between items-center mb-5">
+
+                <h3 class="font-bold text-lg">
+                    <i class="fa-solid fa-bullhorn text-amber-400 mr-2"></i>
+                    Сүүлийн зарлалууд
+                </h3>
+
+                <button onclick="showTab('announcements')"
+                    class="text-blue-400 text-xs">
+                    Бүгдийг харах →
+                </button>
+
+            </div>
+
+            <div id="dashAnnouncementsList"
+                class="space-y-3 text-sm text-slate-400">
+                Ачаалж байна...
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Quick actions -->
+    <div class="glass-card p-6 rounded-2xl border border-slate-800">
+
+        <h3 class="font-bold text-lg mb-5">
+            Шуурхай үйлдэл
+        </h3>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+
+            <button onclick="openModal('announcementModal')"
+                class="bg-blue-500/10 text-blue-400 p-4 rounded-xl hover:bg-blue-500/20">
+
+                <i class="fa-solid fa-bullhorn block text-xl mb-2"></i>
+                Зарлал нэмэх
+
+            </button>
+
+            <button onclick="openScheduleModal()"
+                class="bg-purple-500/10 text-purple-400 p-4 rounded-xl hover:bg-purple-500/20">
+
+                <i class="fa-solid fa-calendar-plus block text-xl mb-2"></i>
+                Хуваарь нэмэх
+
+            </button>
+
+            <button onclick="showTab('attendance')"
+                class="bg-emerald-500/10 text-emerald-400 p-4 rounded-xl hover:bg-emerald-500/20">
+
+                <i class="fa-solid fa-clipboard-check block text-xl mb-2"></i>
+                Ирц бүртгэх
+
+            </button>
+
+            <button onclick="openModal('reportModal')"
+                class="bg-amber-500/10 text-amber-400 p-4 rounded-xl hover:bg-amber-500/20">
+
+                <i class="fa-solid fa-file-lines block text-xl mb-2"></i>
+                Тайлан нэмэх
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

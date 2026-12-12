@@ -1,0 +1,211 @@
+
+<div id="tab-home" class="tab-content space-y-6">
+
+    <!-- Welcome -->
+    <div class="glass-card p-6 rounded-2xl border border-slate-800">
+
+        <p class="text-xs text-blue-400 font-semibold uppercase tracking-widest mb-2">
+            Club Management System
+        </p>
+
+        <h1 class="text-2xl md:text-3xl font-bold">
+            Сайн байна уу,
+            <span id="dashUserName">—</span>!
+        </h1>
+
+        <p class="text-slate-400 text-sm mt-2">
+            <span id="dashClubName">—</span>
+            • Гишүүний хэсэг
+        </p>
+
+    </div>
+
+    <p id="dashboardError"
+        class="text-rose-400 text-sm"></p>
+
+    <!-- Statistics -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+
+        <!-- Members -->
+        <div class="glass-card p-5 rounded-2xl border border-slate-800">
+
+            <div class="bg-blue-500/10 text-blue-400 p-3 rounded-xl w-fit">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <p class="text-slate-400 text-sm mt-4">
+                Клубын нийт гишүүд
+            </p>
+
+            <h2 id="dashMemberCount"
+                class="text-3xl font-bold text-blue-400 mt-1">
+                —
+            </h2>
+
+        </div>
+
+        <!-- Events -->
+        <div onclick="showTab('calendar')"
+            class="glass-card p-5 rounded-2xl border border-slate-800 cursor-pointer hover:border-purple-500 transition">
+
+            <div class="bg-purple-500/10 text-purple-400 p-3 rounded-xl w-fit">
+                <i class="fa-solid fa-calendar-days"></i>
+            </div>
+
+            <p class="text-slate-400 text-sm mt-4">
+                Удахгүй болох арга хэмжээ
+            </p>
+
+            <h2 id="dashEventCount"
+                class="text-3xl font-bold text-purple-400 mt-1">
+                —
+            </h2>
+
+        </div>
+
+        <!-- Announcements -->
+        <div onclick="showTab('announcements')"
+            class="glass-card p-5 rounded-2xl border border-slate-800 cursor-pointer hover:border-amber-500 transition">
+
+            <div class="bg-amber-500/10 text-amber-400 p-3 rounded-xl w-fit">
+                <i class="fa-solid fa-bullhorn"></i>
+            </div>
+
+            <p class="text-slate-400 text-sm mt-4">
+                Нийт зарлал
+            </p>
+
+            <h2 id="dashAnnouncementCount"
+                class="text-3xl font-bold text-amber-400 mt-1">
+                —
+            </h2>
+
+        </div>
+
+        <!-- Attendance -->
+        <div onclick="showTab('attendance')"
+            class="glass-card p-5 rounded-2xl border border-slate-800 cursor-pointer hover:border-emerald-500 transition">
+
+            <div class="bg-emerald-500/10 text-emerald-400 p-3 rounded-xl w-fit">
+                <i class="fa-solid fa-clipboard-check"></i>
+            </div>
+
+            <p class="text-slate-400 text-sm mt-4">
+                Миний ирц
+            </p>
+
+            <h2 id="dashAttendance"
+                class="text-3xl font-bold text-emerald-400 mt-1">
+                —
+            </h2>
+
+            <div class="w-full h-2 bg-slate-800 rounded-full mt-3 overflow-hidden">
+
+                <div id="dashAttendanceBar"
+                    class="h-full bg-emerald-500 rounded-full transition-all"
+                    style="width: 0%">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Events and Announcements -->
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+
+        <div class="glass-card p-6 rounded-2xl border border-slate-800">
+
+            <div class="flex justify-between items-center mb-5">
+
+                <h3 class="font-bold text-lg">
+                    <i class="fa-solid fa-calendar text-purple-400 mr-2"></i>
+                    Удахгүй болох арга хэмжээ
+                </h3>
+
+                <button onclick="showTab('calendar')"
+                    class="text-blue-400 text-xs">
+                    Бүгдийг харах →
+                </button>
+
+            </div>
+
+            <div id="dashEventsList"
+                class="space-y-3 text-sm text-slate-400">
+                Ачаалж байна...
+            </div>
+
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl border border-slate-800">
+
+            <div class="flex justify-between items-center mb-5">
+
+                <h3 class="font-bold text-lg">
+                    <i class="fa-solid fa-bullhorn text-amber-400 mr-2"></i>
+                    Сүүлийн зарлалууд
+                </h3>
+
+                <button onclick="showTab('announcements')"
+                    class="text-blue-400 text-xs">
+                    Бүгдийг харах →
+                </button>
+
+            </div>
+
+            <div id="dashAnnouncementsList"
+                class="space-y-3 text-sm text-slate-400">
+                Ачаалж байна...
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Quick actions -->
+    <div class="glass-card p-6 rounded-2xl border border-slate-800">
+
+        <h3 class="font-bold text-lg mb-5">
+            Шуурхай үйлдэл
+        </h3>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+
+            <button onclick="showTab('announcements')"
+                class="bg-blue-500/10 text-blue-400 p-4 rounded-xl hover:bg-blue-500/20">
+
+                <i class="fa-solid fa-bullhorn block text-xl mb-2"></i>
+                Зарлал харах
+
+            </button>
+
+            <button onclick="showTab('calendar')"
+                class="bg-purple-500/10 text-purple-400 p-4 rounded-xl hover:bg-purple-500/20">
+
+                <i class="fa-solid fa-calendar block text-xl mb-2"></i>
+                Хуваарь харах
+
+            </button>
+
+            <button onclick="showTab('attendance')"
+                class="bg-emerald-500/10 text-emerald-400 p-4 rounded-xl hover:bg-emerald-500/20">
+
+                <i class="fa-solid fa-clipboard-check block text-xl mb-2"></i>
+                Миний ирц
+
+            </button>
+
+            <button onclick="showTab('profile')"
+                class="bg-amber-500/10 text-amber-400 p-4 rounded-xl hover:bg-amber-500/20">
+
+                <i class="fa-solid fa-user block text-xl mb-2"></i>
+                Миний профайл
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

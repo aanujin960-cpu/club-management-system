@@ -1,0 +1,32 @@
+<div id="expenseModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+  <div class="glass-card w-full max-w-md p-6 rounded-2xl border border-slate-800 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+      <h3 class="font-bold text-white text-base">Зарлага Нэмэх</h3>
+      <button onclick="closeModal('expenseModal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form onsubmit="submitExpense(event)" class="space-y-3">
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Зарлагын нэр</label>
+        <input id="expName" type="text" required placeholder="Жишээ: Постер хэвлэх" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-amber-500">
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Ангилал</label>
+        <select id="expCategory" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-amber-500">
+          <option>Арга хэмжээ</option>
+          <option>Хэрэгсэл</option>
+          <option>Үйлчилгээ</option>
+          <option>Сургалт</option>
+          <option>Бусад</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Дүн (₮)</label>
+        <input id="expAmount" type="number" min="1" required placeholder="50000" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-amber-500">
+      </div>
+      <div class="pt-2 flex justify-end gap-2">
+        <button type="button" onclick="closeModal('expenseModal')" class="px-4 py-2 bg-slate-800 text-slate-300 text-xs rounded-xl">Цуцлах</button>
+        <button type="submit" class="px-4 py-2 bg-amber-500 text-slate-950 font-bold text-xs rounded-xl shadow">Нэмэх</button>
+      </div>
+    </form>
+  </div>
+</div>
