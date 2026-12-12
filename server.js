@@ -21,6 +21,11 @@ const db = require("./config/database");
 const authRoutes = require("./routes/authRoutes");
 
 const app = express();
+
+if (process.env.NODE_ENV === "production") {
+    app.set("trust proxy", 1);
+}
+
 app.disable("x-powered-by");
 
 app.use(helmet({
