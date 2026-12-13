@@ -109,6 +109,9 @@ function switchRole(role) {
 // ===== Tab switching =====
 
 function showTab(tabId) {
+  if (window.innerWidth < 1024) {
+    closeSidebar();
+}
 
     // Хэрэглэгчийн эрх шалгах
     if (
@@ -243,3 +246,73 @@ async function bootApp() {
 }
 
 document.addEventListener('DOMContentLoaded', bootApp);
+
+
+// ===== Responsive Mobile Sidebar =====
+
+// Sidebar нээх
+function openSidebar() {
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("sidebarOverlay");
+    const icon = document.getElementById("mobileMenuIcon");
+    const button = document.getElementById("mobileMenuBtn");
+
+    if (window.innerWidth >= 1024) return;
+
+    sidebar?.classList.add("sidebar-open");
+    overlay?.classList.add("active");
+
+    document.body.classList.add("sidebar-active");
+
+    if (icon) {
+        icon.className = "fa-solid fa-xmark";
+    }
+
+    button?.setAttribute("aria-expanded", "true");
+    button?.setAttribute("aria-label", "Цэс хаах");
+}
+
+// Sidebar хаах
+function closeSidebar() {
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("sidebarOverlay");
+    const icon = document.getElementById("mobileMenuIcon");
+    const button = document.getElementById("mobileMenuBtn");
+
+    sidebar?.classList.remove("sidebar-open");
+    overlay?.classList.remove("active");
+
+    document.body.classList.remove("sidebar-active");
+
+    if (icon) {
+        icon.className = "fa-solid fa-bars";
+    }
+
+    button?.setAttribute("aria-expanded", "false");
+    button?.setAttribute("aria-label", "Цэс нээх");
+}
+
+// Sidebar нээх, хаах
+function toggleSidebar() {
+    const sidebar = document.getElementById("sidebar");
+
+    if (sidebar?.classList.contains("sidebar-open")) {
+        closeSidebar();
+    } else {
+        openSidebar();
+    }
+}
+
+// ESC дарахад хаах
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        closeSidebar();
+    }
+});
+
+// Дэлгэц томроход mobile горимыг цэвэрлэх
+window.addEventListener("resize", () => {
+    if (window.innerWidth >= 1024) {
+        closeSidebar();
+    }
+});

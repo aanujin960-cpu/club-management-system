@@ -13,9 +13,31 @@
   data-role="leader"
   data-tabs="home,attendance,calendar,announcements,reports,applications,budget,members,profile">
 
+<!-- Mobile Sidebar Button -->
+<button
+    type="button"
+    id="mobileMenuBtn"
+    class="mobile-menu-toggle"
+    onclick="toggleSidebar()"
+    aria-label="Цэс нээх"
+    aria-controls="sidebar"
+    aria-expanded="false">
+
+    <i id="mobileMenuIcon" class="fa-solid fa-bars"></i>
+
+</button>
+
+<!-- Sidebar Overlay -->
+<div
+    id="sidebarOverlay"
+    class="sidebar-overlay"
+    onclick="closeSidebar()">
+</div>
+
+
   <!-- SIDEBAR NAVIGATION -->
-  <aside class="w-64 lg:w-72 glass-nav flex flex-col justify-between h-screen z-30 shrink-0 transition-all duration-300">
-    <div class="overflow-y-auto min-h-0 flex-1">
+<aside id="sidebar" class="w-64 lg:w-72 glass-nav flex flex-col justify-between h-screen z-30 shrink-0 transition-all duration-300">
+      <div class="overflow-y-auto min-h-0 flex-1">
       <!-- Brand Logo Header in Sidebar -->
       <div class="p-6 flex items-center justify-between border-b border-slate-800/60">
         <div class="flex items-center space-x-3">
@@ -139,5 +161,7 @@
   <script src="js/tabs/applications.js"></script>
   <script src="js/tabs/budget.js"></script>
   <script src="js/tabs/members.js"></script>
+
+
 </body>
 </html>

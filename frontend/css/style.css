@@ -85,3 +85,141 @@ body.light-mode .text-rose-400 { color: #be123c !important; }
 body.light-mode .text-blue-400 { color: #1d4ed8 !important; }
 body.light-mode .text-purple-400 { color: #7e22ce !important; }
 body.light-mode [class*="bg-blue-950"] { background-color: #dbeafe !important; }
+
+
+
+/* ===== Responsive Mobile Sidebar ===== */
+
+.mobile-menu-toggle {
+    display: none;
+}
+
+.sidebar-overlay {
+    display: none;
+}
+
+/* ===== Утас болон таблет ===== */
+
+@media (max-width: 1023px) {
+
+    /* Hamburger товч */
+    .mobile-menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: #1e293b;
+        color: #ffffff;
+        border: 1px solid #334155;
+        font-size: 20px;
+        cursor: pointer;
+        z-index: 70;
+    }
+
+    /* Sidebar нуух */
+    #sidebar {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 270px !important;
+        max-width: 85vw;
+        height: 100dvh !important;
+        padding-top: 65px;
+        overflow-y: auto;
+        z-index: 60;
+        background: #0f172a;
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition: transform 0.3s ease,
+                    visibility 0.3s ease;
+    }
+
+    /* Sidebar нээх */
+    #sidebar.sidebar-open {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    /* Sidebar-ийн арын бараан хэсэг */
+    .sidebar-overlay.active {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(3px);
+        z-index: 50;
+    }
+
+    /* Үндсэн tab хэсэг */
+    #tabContainer {
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100%;
+        min-width: 0;
+        height: 100dvh !important;
+        padding: 72px 16px 20px !important;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    /* Хүснэгтийг хөндлөн гүйлгэх */
+    #tabContainer .overflow-x-auto {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    body.sidebar-active {
+        overflow: hidden;
+    }
+
+    body.sidebar-active #tabContainer {
+        overflow-y: hidden;
+    }
+
+    /* Light mode */
+    .light-mode .mobile-menu-toggle {
+        background: #ffffff;
+        color: #0f172a;
+        border-color: #cbd5e1;
+    }
+
+    .light-mode #sidebar {
+        background: #ffffff;
+    }
+}
+
+/* ===== Компьютер ===== */
+
+@media (min-width: 1024px) {
+
+    #sidebar {
+        transform: none;
+        visibility: visible;
+    }
+
+    .mobile-menu-toggle,
+    .sidebar-overlay {
+        display: none !important;
+    }
+}
+
+/* ===== Animation accessibility ===== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #sidebar {
+        transition: none;
+    }
+}
