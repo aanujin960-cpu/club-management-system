@@ -94,8 +94,8 @@ function switchRole(role) {
   });
   document.getElementById('addAnnouncementBtn')?.classList.toggle('hidden', !isLeader);
   if (userRoleDisplay) userRoleDisplay.innerText = isLeader
-    ? "Багийн ахлагч • Кодлох клуб"
-    : "Гишүүн • Кодлох клуб";
+    ? "Ахлагч "
+    : "Гишүүн ";
 
   // If a member switches from leader mode while viewing a restricted page, return home.
   const currentActive = document.querySelector('.tab-content:not(.hidden)');
